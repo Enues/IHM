@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Compact Mobile Controls</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #f1f5f9; color: #0f172a; min-height: 800px; }
+    header { height: 60px; background: #0f172a; color: #ffffff; display: flex; align-items: center; padding: 0 40px; font-size: 19px; font-weight: 700; }
+    main { display: flex; justify-content: center; padding: 60px 24px; }
+    .card { width: 520px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 32px 36px; }
+    h1 { font-size: 24px; margin-bottom: 10px; }
+    p.hint { font-size: 14px; color: #334155; margin-bottom: 24px; }
+    .field { margin-bottom: 18px; }
+    label { display: block; font-size: 15px; font-weight: 600; color: #1e293b; margin-bottom: 6px; }
+    input { width: 100%; height: 46px; padding: 0 12px; font-size: 15px; border: 2px solid #64748b; border-radius: 4px; background: #ffffff; color: #0f172a; }
+    input::placeholder { color: #475569; opacity: 1; }
+    .toolbar { display: flex; align-items: center; gap: 20px; margin-top: 24px; }
+    /* Intentionally tiny interactive targets (<44x44px) and mismatched button shapes */
+    button.tiny-go { width: 38px; height: 24px; background: #1d4ed8; color: #ffffff; border: none; border-radius: 0px; font-size: 12px; font-weight: 700; }
+    button.tiny-clear { width: 64px; height: 24px; background: #0d9488; color: #ffffff; border: none; border-radius: 12px; font-size: 12px; font-weight: 600; }
+    #status { margin-top: 16px; font-size: 14px; color: #166534; }
+  </style>
+</head>
+<body>
+  <header>QUICK LOOKUP</header>
+  <main>
+    <section class="card">
+      <h1>Quick Record Lookup</h1>
+      <p class="hint">Step 1 of 1 — Fields marked * are required. Tip: enter your numeric ID.</p>
+      <form id="lookup-form">
+        <div class="field">
+          <label for="rec_id">Record ID *</label>
+          <input id="rec_id" name="rec_id" type="text" required aria-required="true" placeholder="104829" />
+        </div>
+        <div class="field">
+          <label for="dept">Department *</label>
+          <input id="dept" name="dept" type="text" required aria-required="true" placeholder="Biology" />
+        </div>
+        <div class="toolbar">
+          <button type="submit" class="tiny-go">GO</button>
+          <button type="button" class="tiny-clear">Reset</button>
+        </div>
+        <div id="status" role="alert" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+  <script>
+    document.getElementById("lookup-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("status").textContent = "Please enter a valid Record ID and Department.";
+    });
+  </script>
+</body>
+</html>

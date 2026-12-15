@@ -1,0 +1,173 @@
+{
+  "dataset_version": "1.0",
+  "description": "Reference usability ground-truth annotations across 5 local permitted HTML demo interfaces.",
+  "examples": [
+    {
+      "id": "university_reg",
+      "image_path": "data/examples/university_reg.png",
+      "html_path": "browser/demo_pages/university_reg.html",
+      "issues": [
+        {
+          "id": "GT-UR-01",
+          "category": "missing_required_indicator",
+          "severity": "High",
+          "bbox": [374, 214, 532, 360],
+          "description": "Form fields (Name, Date, Email, Program) lack '*' or required indicators."
+        },
+        {
+          "id": "GT-UR-02",
+          "category": "button_inconsistency",
+          "severity": "Medium",
+          "bbox": [375, 605, 340, 46],
+          "description": "Action buttons use inconsistent shapes and colors (rectangular blue SUBMIT vs pill-rounded teal Cancel)."
+        },
+        {
+          "id": "GT-UR-03",
+          "category": "low_contrast",
+          "severity": "Medium",
+          "bbox": [374, 238, 532, 336],
+          "description": "Pale gray placeholder text (#a6aeb8 on #ffffff, ~2.24:1) falls below WCAG 4.5:1."
+        },
+        {
+          "id": "GT-UR-04",
+          "category": "missing_feedback",
+          "severity": "High",
+          "bbox": [375, 605, 156, 46],
+          "description": "No visible progress, helper text, or validation/confirmation feedback when submitting the form."
+        },
+        {
+          "id": "GT-UR-05",
+          "category": "low_contrast",
+          "severity": "Medium",
+          "bbox": [559, 605, 156, 46],
+          "description": "White text on teal #16a085 Cancel button measures ~3.3:1 contrast (< 4.5:1)."
+        },
+        {
+          "id": "GT-UR-06",
+          "category": "ambiguous_label",
+          "severity": "Low",
+          "bbox": [374, 238, 532, 336],
+          "description": "Generic placeholders ('Enter here', 'Choose') do not communicate expected input format."
+        }
+      ]
+    },
+    {
+      "id": "checkout_low_contrast",
+      "image_path": "data/examples/checkout_low_contrast.png",
+      "html_path": "browser/demo_pages/checkout_low_contrast.html",
+      "issues": [
+        {
+          "id": "GT-CK-01",
+          "category": "missing_required_indicator",
+          "severity": "High",
+          "bbox": [374, 214, 532, 360],
+          "description": "Checkout fields omit required indicators and required attributes."
+        },
+        {
+          "id": "GT-CK-02",
+          "category": "low_contrast",
+          "severity": "Medium",
+          "bbox": [374, 238, 532, 336],
+          "description": "Pale placeholder text (#bcc3cc on #ffffff, ~1.77:1) fails WCAG 4.5:1."
+        },
+        {
+          "id": "GT-CK-03",
+          "category": "missing_feedback",
+          "severity": "High",
+          "bbox": [375, 603, 170, 46],
+          "description": "Submitting empty checkout form gives no validation or status feedback."
+        },
+        {
+          "id": "GT-CK-04",
+          "category": "ambiguous_label",
+          "severity": "Low",
+          "bbox": [374, 238, 532, 336],
+          "description": "Generic 'Enter here' placeholders on Cardholder Name and Billing Email."
+        }
+      ]
+    },
+    {
+      "id": "mobile_tiny_targets",
+      "image_path": "data/examples/mobile_tiny_targets.png",
+      "html_path": "browser/demo_pages/mobile_tiny_targets.html",
+      "issues": [
+        {
+          "id": "GT-MT-01",
+          "category": "target_size",
+          "severity": "High",
+          "bbox": [417, 444, 38, 24],
+          "description": "Primary 'GO' button (38x24px) is smaller than the 44x44px minimum touch/pointer target."
+        },
+        {
+          "id": "GT-MT-02",
+          "category": "target_size",
+          "severity": "High",
+          "bbox": [475, 444, 64, 24],
+          "description": "Secondary 'Reset' button (64x24px) is shorter than the 44px minimum target height."
+        },
+        {
+          "id": "GT-MT-03",
+          "category": "button_inconsistency",
+          "severity": "Medium",
+          "bbox": [417, 444, 122, 24],
+          "description": "Sharp rectangular blue GO button vs pill-rounded teal Reset button."
+        },
+        {
+          "id": "GT-MT-04",
+          "category": "low_contrast",
+          "severity": "Medium",
+          "bbox": [475, 444, 64, 24],
+          "description": "White text on #0d9488 teal Reset button falls below WCAG 4.5:1 contrast."
+        }
+      ]
+    },
+    {
+      "id": "misaligned_settings",
+      "image_path": "data/examples/misaligned_settings.png",
+      "html_path": "browser/demo_pages/misaligned_settings.html",
+      "issues": [
+        {
+          "id": "GT-MS-01",
+          "category": "missing_required_indicator",
+          "severity": "High",
+          "bbox": [344, 194, 534, 368],
+          "description": "Profile settings fields omit required/optional indicators."
+        },
+        {
+          "id": "GT-MS-02",
+          "category": "alignment_spacing",
+          "severity": "Medium",
+          "bbox": [344, 216, 534, 346],
+          "description": "Stacked form inputs are staggered horizontally and have uneven vertical spacing."
+        },
+        {
+          "id": "GT-MS-03",
+          "category": "button_inconsistency",
+          "severity": "Medium",
+          "bbox": [345, 585, 324, 46],
+          "description": "Sharp blue SAVE button vs pill-rounded teal Reset button."
+        },
+        {
+          "id": "GT-MS-04",
+          "category": "missing_feedback",
+          "severity": "High",
+          "bbox": [345, 585, 150, 46],
+          "description": "No visible validation or save confirmation feedback."
+        },
+        {
+          "id": "GT-MS-05",
+          "category": "ambiguous_label",
+          "severity": "Low",
+          "bbox": [344, 216, 534, 346],
+          "description": "Generic placeholders ('Enter here', 'Choose') used in settings form."
+        }
+      ]
+    },
+    {
+      "id": "clean_accessible_form",
+      "image_path": "data/examples/clean_accessible_form.png",
+      "html_path": "browser/demo_pages/clean_accessible_form.html",
+      "issues": []
+    }
+  ]
+}

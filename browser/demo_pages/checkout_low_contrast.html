@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Checkout - Payment Details</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #f3f5f8; color: #1e293b; min-height: 800px; }
+    header { height: 64px; background: #1e293b; color: #ffffff; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; }
+    .brand { font-size: 20px; font-weight: 700; }
+    nav { display: flex; gap: 32px; }
+    nav a { color: #ffffff; text-decoration: none; font-size: 15px; }
+    main { display: flex; justify-content: center; padding: 44px 24px; }
+    .card { width: 620px; background: #ffffff; border: 1px solid #d5dce6; border-radius: 6px; padding: 36px 44px; }
+    h1 { font-size: 26px; margin-bottom: 28px; }
+    .field { margin-bottom: 20px; }
+    label { display: block; font-size: 16px; font-weight: 600; color: #222c38; margin-bottom: 8px; }
+    input { width: 100%; height: 46px; padding: 0 14px; font-size: 16px; background: #ffffff; border: 2px solid #8c96a4; border-radius: 4px; color: #1e293b; }
+    /* Pale placeholder contrast (~1.77:1 on #ffffff) */
+    input::placeholder { color: #bcc3cc; opacity: 1; }
+    .actions { display: flex; gap: 20px; margin-top: 30px; }
+    button.primary { width: 170px; height: 46px; background: #1d4ed8; color: #ffffff; border: none; border-radius: 6px; font-size: 16px; font-weight: 600; }
+    button.secondary { width: 150px; height: 46px; background: #e2e8f0; color: #1e293b; border: none; border-radius: 6px; font-size: 16px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">SHOP CHECKOUT</div>
+    <nav><a href="#cart">Cart</a><a href="#support">Support</a></nav>
+  </header>
+  <main>
+    <section class="card">
+      <h1>Payment Information</h1>
+      <form id="checkout-form" novalidate>
+        <div class="field">
+          <label for="cardholder">Cardholder Name</label>
+          <input id="cardholder" name="cardholder" type="text" placeholder="Enter here" />
+        </div>
+        <div class="field">
+          <label for="cardnum">Card Number</label>
+          <input id="cardnum" name="cardnum" type="text" placeholder="4000 0000 0000 0000" />
+        </div>
+        <div class="field">
+          <label for="expiry">Expiry Date</label>
+          <input id="expiry" name="expiry" type="text" placeholder="MM/YY" />
+        </div>
+        <div class="field">
+          <label for="billing_email">Billing Email</label>
+          <input id="billing_email" name="billing_email" type="email" placeholder="Enter here" />
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary">Pay Now</button>
+          <button type="button" class="secondary">Back</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script>
+    document.getElementById("checkout-form").addEventListener("submit", function (e) { e.preventDefault(); });
+  </script>
+</body>
+</html>

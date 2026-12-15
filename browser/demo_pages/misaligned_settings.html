@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Account Settings - Misaligned Layout</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #f4f6f9; color: #1c2833; min-height: 800px; }
+    header { height: 64px; background: #243b53; color: #ffffff; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; }
+    .brand { font-size: 20px; font-weight: 700; }
+    main { display: flex; justify-content: center; padding: 36px 24px; }
+    .card { width: 680px; background: #ffffff; border: 1px solid #d5dce6; border-radius: 6px; padding: 32px 44px; }
+    h1 { font-size: 25px; margin-bottom: 22px; }
+    .f1 { margin-left: 0px; margin-bottom: 10px; }
+    .f2 { margin-left: 44px; margin-bottom: 54px; }
+    .f3 { margin-left: 8px; margin-bottom: 12px; }
+    .f4 { margin-left: 52px; margin-bottom: 24px; }
+    label { display: block; font-size: 16px; font-weight: 600; color: #222c38; margin-bottom: 6px; }
+    input { width: 480px; height: 46px; padding: 0 14px; font-size: 16px; border: 2px solid #64748b; border-radius: 4px; background: #ffffff; color: #1e293b; }
+    input::placeholder { color: #475569; opacity: 1; }
+    .actions { display: flex; gap: 24px; margin-top: 24px; }
+    button.save { width: 150px; height: 46px; background: #1a56db; color: #ffffff; border: none; border-radius: 0px; font-size: 16px; font-weight: 700; }
+    button.reset { width: 150px; height: 46px; background: #0f766e; color: #ffffff; border: none; border-radius: 23px; font-size: 16px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header><div class="brand">ACCOUNT SETTINGS</div></header>
+  <main>
+    <section class="card">
+      <h1>Profile Preferences</h1>
+      <form id="settings-form" novalidate>
+        <div class="f1">
+          <label for="display_name">Display Name</label>
+          <input id="display_name" name="display_name" type="text" placeholder="Enter here" />
+        </div>
+        <div class="f2">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" placeholder="Enter here" />
+        </div>
+        <div class="f3">
+          <label for="recovery">Recovery Email</label>
+          <input id="recovery" name="recovery" type="email" placeholder="name@domain.com" />
+        </div>
+        <div class="f4">
+          <label for="tz">Timezone</label>
+          <input id="tz" name="tz" type="text" placeholder="Choose" />
+        </div>
+        <div class="actions">
+          <button type="submit" class="save">SAVE</button>
+          <button type="button" class="reset">Reset</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script>
+    document.getElementById("settings-form").addEventListener("submit", function (e) { e.preventDefault(); });
+  </script>
+</body>
+</html>
